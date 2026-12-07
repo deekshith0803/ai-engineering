@@ -1,0 +1,38 @@
+import dotenv
+import os
+from openai import OpenAI
+
+dotenv.load_dotenv()
+
+class Analysis:
+    def __init__(self):
+        self.llm = OpenAI(
+            api_key=os.getenv('GROQ_API_KEY'),
+            base_url="https://api.groq.com/openai/v1",
+        )
+        self.message = [
+            {
+                'role': 'system',
+                'content': "Classify the sentiment of the text as posithive, negative, neutral"
+            }
+        ]
+
+    def sentimental_analysis(self, text):
+        responce = self.llm.chat.completions.create(
+            model="openai/gpt-oss-120b",
+            temperature=0.1,
+            messages=[
+                *self.message,
+                {'role':'user','content':text}
+            ],
+        )
+        return responce.choices[0].message.content
+         
+
+def main():
+    analysis = Analysis()
+    sentimental_result = analysis.sentimental_analysis('today was not bad also not good')
+    print(sentimental_result)
+
+if __name__ == "__main__":
+    main()
