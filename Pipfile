@@ -11,6 +11,7 @@ transformers = "*"
 tokenizers = "*"
 sentencepiece = "*"
 torch = "*"
+sentence-transformers = "*"
 
 [dev-packages]
 pylint = "*"
